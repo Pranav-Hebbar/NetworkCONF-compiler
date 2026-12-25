@@ -1,0 +1,9 @@
+// valid_1_basic: scalar declarations (int, ip) and one interface block
+int base_vlan = 10;
+ip gateway = 192.168.1.1;
+
+interface eth0 {
+    ip_addr = gateway;
+    vlan = base_vlan;
+    status = up;
+}

@@ -1,0 +1,7 @@
+Name          Type    Kind           Scope             Value                 Line
+---------------------------------------------------------------------------------
+wanted        int     variable       global            0 (mutable)              3
+addr          ip      variable       global            0.0.0.0 (mutable)        4
+ip_addr       ip      property       interface eth0    <runtime>               13
+vlan          int     property       interface eth0    10                      13
+status        bool    property       interface eth0    up                      13

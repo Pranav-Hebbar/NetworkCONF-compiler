@@ -1,0 +1,10 @@
+// valid_7_optimize: algebraic simplification, strength reduction, copy propagation, CSE
+int n = 7;
+input(n);                 // value unknown at compile time, so nothing about n folds
+int doubled = n * 2;      // strength reduction: n + n
+int again = n * 2;        // common subexpression
+int same = (doubled + 0) * 1;   // identities
+int zero = n - n;         // -> 0
+int total = again + same;
+print(total);
+print(zero);

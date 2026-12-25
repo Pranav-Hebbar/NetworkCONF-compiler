@@ -1,0 +1,23 @@
+  1      wanted = 0
+  2      addr = 0.0.0.0
+  3      INPUT wanted
+  4      INPUT addr
+  5      PRINT "configuring router"
+  6      PRINT addr
+  7      t1 = wanted * 2
+  8      PRINT t1
+  9      t2 = wanted > 1024
+ 10      PRINT t2
+ 11      INTERFACE eth0
+ 12      SET_IP eth0, addr
+ 13      SET_VLAN eth0, 10
+ 14      SET_STATUS eth0, up
+ 15      t3 = wanted > 1024
+ 16      IF_FALSE t3 GOTO L1
+ 17      PRINT "unprivileged port"
+ 18      FW_ALLOW TCP wanted
+ 19      GOTO L2
+ 20  L1:
+ 21      PRINT "privileged port - denied"
+ 22      FW_DENY TCP wanted
+ 23  L2:

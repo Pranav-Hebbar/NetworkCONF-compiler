@@ -1,0 +1,9 @@
+  1      p = 65000
+  2  L1:
+  3      t1 = p <= 66000
+  4      IF_FALSE t1 GOTO L2
+  5      FW_ALLOW TCP p
+  6      t2 = p + 500
+  7      p = t2
+  8      GOTO L1
+  9  L2:

@@ -1,0 +1,8 @@
+Name          Type    Kind           Scope             Value                 Line
+---------------------------------------------------------------------------------
+n             int     variable       global            7 (mutable)              2
+doubled       int     variable       global            <runtime>                4
+again         int     variable       global            <runtime>                5
+same          int     variable       global            <runtime>                6
+zero          int     variable       global            <runtime>                7
+total         int     variable       global            <runtime>                8

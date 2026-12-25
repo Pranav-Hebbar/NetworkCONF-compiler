@@ -1,0 +1,25 @@
+; NetConfLang -> Network VM    source: valid_4_loop.net
+    CFG_IF eth0
+    LOAD R1, 192.168.1.1
+    SET_IP R1
+    LOAD R2, 50
+    SET_VLAN R2
+    LOAD R3, up
+    SET_STATUS R3
+    LOAD R4, 1
+L1:
+    LE R5, R4, 3
+    JZ R5, L2
+    GT R6, R4, 1
+    JZ R6, L3
+    ADD R7, 80, R4
+    ACL_ADD PERMIT TCP R7
+    JMP L4
+L3:
+    ACL_ADD DENY TCP 23
+L4:
+    ADD R8, R4, 1
+    MOV R4, R8
+    JMP L1
+L2:
+    HALT

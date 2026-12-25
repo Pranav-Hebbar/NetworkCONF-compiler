@@ -1,0 +1,4 @@
+Name          Type    Kind           Scope             Value                 Line
+---------------------------------------------------------------------------------
+threshold     int     variable       global            1024                     4
+p             int     loop variable  for@L6            <runtime>                6

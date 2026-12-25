@@ -1,0 +1,13 @@
+; NetConfLang -> Network VM    source: valid_2_fold.net
+    CFG_IF eth0
+    LOAD R1, 192.168.1.1
+    SET_IP R1
+    LOAD R2, 50
+    SET_VLAN R2
+    LOAD R3, 1600
+    SET_MTU R3
+    LOAD R4, up
+    SET_STATUS R4
+    ACL_ADD PERMIT TCP 120
+    ACL_ADD PERMIT UDP 500
+    HALT

@@ -1,0 +1,24 @@
+   #  Token_Type   Lexeme                 Line  Col
+----------------------------------------------------
+   1  TYPE         string                    2    1
+   2  IDENT        s                         2    8
+   3  OPERATOR     =                         2   10
+   4  TYPE         int                       3    1
+   5  IDENT        a                         3    5
+   6  OPERATOR     =                         3    7
+   7  SEPARATOR    ;                         3   13
+   8  TYPE         ip                        4    1
+   9  IDENT        p                         4    4
+  10  OPERATOR     =                         4    6
+  11  SEPARATOR    ;                         4   17
+  12  TYPE         int                       5    1
+  13  IDENT        b                         5    5
+  14  OPERATOR     =                         5    7
+  15  INT_LIT      3                         5    9
+  16  INT_LIT      4                         5   13
+  17  SEPARATOR    ;                         5   14
+  18  TYPE         ip                        6    1
+  19  IDENT        q                         6    4
+  20  OPERATOR     =                         6    6
+  21  SEPARATOR    ;                         6   17
+  22  EOF          <EOF>                     7    1

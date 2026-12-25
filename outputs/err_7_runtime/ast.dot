@@ -1,0 +1,30 @@
+digraph AST {
+  node [shape=box, fontname="Helvetica"];
+  n0 [label="Program"];
+  n1 [label="For"];
+  n2 [label="VarDecl [int p]"];
+  n3 [label="IntLit 65000"];
+  n2 -> n3 [label="init"];
+  n1 -> n2 [label="init"];
+  n4 [label="BinOp '<='"];
+  n5 [label="Ident p"];
+  n4 -> n5 [label="left"];
+  n6 [label="IntLit 66000"];
+  n4 -> n6 [label="right"];
+  n1 -> n4 [label="cond"];
+  n7 [label="Assign [p]"];
+  n8 [label="BinOp '+'"];
+  n9 [label="Ident p"];
+  n8 -> n9 [label="left"];
+  n10 [label="IntLit 500"];
+  n8 -> n10 [label="right"];
+  n7 -> n8 [label="value"];
+  n1 -> n7 [label="step"];
+  n11 [label="Body"];
+  n12 [label="Firewall [allow tcp]"];
+  n13 [label="Ident p"];
+  n12 -> n13 [label="port"];
+  n11 -> n12;
+  n1 -> n11;
+  n0 -> n1;
+}

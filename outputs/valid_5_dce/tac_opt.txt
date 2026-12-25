@@ -1,0 +1,4 @@
+  1      INTERFACE eth1
+  2      SET_VLAN eth1, 100
+  3      SET_STATUS eth1, down
+  4      FW_ALLOW TCP 443

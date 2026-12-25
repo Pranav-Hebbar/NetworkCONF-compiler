@@ -1,0 +1,28 @@
+[Semantic Error] line 4: type mismatch: cannot initialise bool 'flag' with a int value
+           4 | bool flag = 5;
+[Semantic Error] line 5: type mismatch: cannot initialise string 'name' with a int value
+           5 | string name = count;
+[Semantic Error] line 6: type mismatch: cannot assign int to ip variable 'gw'
+           6 | gw = 7;
+[Semantic Error] line 7: assignment to undeclared variable 'undefined_var'
+           7 | undefined_var = 1;
+[Semantic Error] line 8: input() into undeclared variable 'ghost'
+           8 | input(ghost);
+[Semantic Error] line 9: undeclared variable 'missing'
+           9 | print(missing + 1);
+[Semantic Error] line 10: condition of 'if' must be bool or int, got ip
+          10 | if (gw) { print(1); }
+[Semantic Error] line 11: cannot compare string with int using '=='
+          11 | if (name == 3) { print(2); }
+[Semantic Error] line 13: type mismatch: property 'ip_addr' expects ip, got int
+          13 |     ip_addr = 42;
+[Semantic Error] line 14: type mismatch: property 'status' expects bool, got int
+          14 |     status = 1;
+[Semantic Error] line 16: property 'vlan' assigned more than once in interface 'eth9' (first at line 15)
+          16 |     vlan = 20;
+[Semantic Error] line 17: invalid MTU 99999: must be between 68 and 9216
+          17 |     mtu = 99999;
+[Semantic Error] line 19: redeclaration of 'count' in scope 'global' (first declared at line 2)
+          19 | int count = 4;
+[Semantic Warning] line 4: variable 'flag' is declared but never used
+           4 | bool flag = 5;

@@ -1,0 +1,4 @@
+Name          Type    Kind           Scope             Value                 Line
+---------------------------------------------------------------------------------
+a             int     variable       global            0 (mutable)              3
+b             int     variable       global            0 (mutable)              4

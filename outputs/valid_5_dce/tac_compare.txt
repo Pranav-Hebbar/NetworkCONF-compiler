@@ -1,0 +1,29 @@
+Iteration 1
+  Pass 1 constant folding & propagation : 1 folded, 2 operand(s) propagated, 2 constant branch(es) resolved, 0 algebraic simplification(s), 0 strength reduction(s)
+  Pass 2 copy propagation & CSE         : 0 copy use(s) replaced, 0 common subexpression(s) eliminated
+  Pass 3 dead-code elimination          : 4 unreachable instr(s) removed (3 firewall rule(s)), 4 dead assignment(s), 2 redundant jump(s), 2 unused label(s)
+Iteration 2
+  Pass 1 constant folding & propagation : 0 folded, 0 operand(s) propagated, 0 constant branch(es) resolved, 0 algebraic simplification(s), 0 strength reduction(s)
+  Pass 2 copy propagation & CSE         : 0 copy use(s) replaced, 0 common subexpression(s) eliminated
+  Pass 3 dead-code elimination          : 0 unreachable instr(s) removed (0 firewall rule(s)), 0 dead assignment(s), 0 redundant jump(s), 0 unused label(s)
+Fixed point reached. TAC size: 17 -> 4 instructions (13 removed)
+
+UNOPTIMIZED TAC (17 instr)               | OPTIMIZED TAC (4 instr)
+-----------------------------------------+-----------------------------------------
+  1      t1 = 5 * 5                      |   1      INTERFACE eth1
+  2      unused_a = t1                   |   2      SET_VLAN eth1, 100
+  3      debug_level = 3                 |   3      SET_STATUS eth1, down
+  4      vlan_id = 100                   |   4      FW_ALLOW TCP 443
+  5      INTERFACE eth1                  | 
+  6      SET_VLAN eth1, vlan_id          | 
+  7      SET_STATUS eth1, down           | 
+  8      IF_FALSE 0 GOTO L1              | 
+  9      FW_DENY TCP 22                  | 
+ 10      FW_DENY TCP 3389                | 
+ 11  L1:                                 | 
+ 12      IF_FALSE 1 GOTO L2              | 
+ 13      FW_ALLOW TCP 443                | 
+ 14      GOTO L3                         | 
+ 15  L2:                                 | 
+ 16      FW_DENY TCP 443                 | 
+ 17  L3:                                 | 

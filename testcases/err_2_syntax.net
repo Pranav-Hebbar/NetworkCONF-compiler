@@ -1,0 +1,10 @@
+// err_2_syntax: missing ';' and missing closing '}' on an interface block
+int base_vlan = 10
+ip gateway = 192.168.1.1;
+
+interface eth0 {
+    ip_addr = gateway;
+    vlan = base_vlan + 5;
+    status = up;
+
+firewall allow tcp port 80;

@@ -1,0 +1,40 @@
+Program
+  VarDecl [int wanted]   (line 3)
+    init: IntLit 0
+  VarDecl [ip addr]   (line 4)
+    init: IpLit 0.0.0.0
+  Input [wanted]   (line 5)
+  Input [addr]   (line 6)
+  Print   (line 8)
+    value: StrLit "configuring router"
+  Print   (line 9)
+    value: Ident addr
+  Print   (line 10)
+    value: BinOp '*'
+      left: Ident wanted
+      right: IntLit 2
+  Print   (line 11)
+    value: BinOp '>'
+      left: Ident wanted
+      right: IntLit 1024
+  InterfaceBlock [eth0]   (line 13)
+    PropAssign [ip_addr]   (line 13)
+      value: Ident addr
+    PropAssign [vlan]   (line 13)
+      value: IntLit 10
+    PropAssign [status]   (line 13)
+      value: BoolLit up
+  If   (line 14)
+    cond: BinOp '>'
+      left: Ident wanted
+      right: IntLit 1024
+    Then
+      Print   (line 15)
+        value: StrLit "unprivileged port"
+      Firewall [allow tcp]   (line 16)
+        port: Ident wanted
+    Else
+      Print   (line 18)
+        value: StrLit "privileged port - denied"
+      Firewall [deny tcp]   (line 19)
+        port: Ident wanted

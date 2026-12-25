@@ -1,0 +1,18 @@
+Iteration 1
+  Pass 1 constant folding & propagation : 0 folded, 2 operand(s) propagated, 0 constant branch(es) resolved, 0 algebraic simplification(s), 0 strength reduction(s)
+  Pass 2 copy propagation & CSE         : 0 copy use(s) replaced, 0 common subexpression(s) eliminated
+  Pass 3 dead-code elimination          : 0 unreachable instr(s) removed (0 firewall rule(s)), 2 dead assignment(s), 0 redundant jump(s), 0 unused label(s)
+Iteration 2
+  Pass 1 constant folding & propagation : 0 folded, 0 operand(s) propagated, 0 constant branch(es) resolved, 0 algebraic simplification(s), 0 strength reduction(s)
+  Pass 2 copy propagation & CSE         : 0 copy use(s) replaced, 0 common subexpression(s) eliminated
+  Pass 3 dead-code elimination          : 0 unreachable instr(s) removed (0 firewall rule(s)), 0 dead assignment(s), 0 redundant jump(s), 0 unused label(s)
+Fixed point reached. TAC size: 6 -> 4 instructions (2 removed)
+
+UNOPTIMIZED TAC (6 instr)                | OPTIMIZED TAC (4 instr)
+-----------------------------------------+-----------------------------------------
+  1      base_vlan = 10                  |   1      INTERFACE eth0
+  2      gateway = 192.168.1.1           |   2      SET_IP eth0, 192.168.1.1
+  3      INTERFACE eth0                  |   3      SET_VLAN eth0, 10
+  4      SET_IP eth0, gateway            |   4      SET_STATUS eth0, up
+  5      SET_VLAN eth0, base_vlan        | 
+  6      SET_STATUS eth0, up             | 

@@ -1,0 +1,30 @@
+Program
+  VarDecl [int n]   (line 2)
+    init: IntLit 7
+  Input [n]   (line 3)
+  VarDecl [int doubled]   (line 4)
+    init: BinOp '*'
+      left: Ident n
+      right: IntLit 2
+  VarDecl [int again]   (line 5)
+    init: BinOp '*'
+      left: Ident n
+      right: IntLit 2
+  VarDecl [int same]   (line 6)
+    init: BinOp '*'
+      left: BinOp '+'
+        left: Ident doubled
+        right: IntLit 0
+      right: IntLit 1
+  VarDecl [int zero]   (line 7)
+    init: BinOp '-'
+      left: Ident n
+      right: Ident n
+  VarDecl [int total]   (line 8)
+    init: BinOp '+'
+      left: Ident again
+      right: Ident same
+  Print   (line 9)
+    value: Ident total
+  Print   (line 10)
+    value: Ident zero

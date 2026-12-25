@@ -1,0 +1,23 @@
+  1      max_ports = 3
+  2      INTERFACE eth0
+  3      SET_IP eth0, 192.168.1.1
+  4      t1 = 20 * 2
+  5      t2 = 10 + t1
+  6      SET_VLAN eth0, t2
+  7      SET_STATUS eth0, up
+  8      i = 1
+  9  L1:
+ 10      t3 = i <= max_ports
+ 11      IF_FALSE t3 GOTO L2
+ 12      t4 = i > 1
+ 13      IF_FALSE t4 GOTO L3
+ 14      t5 = 80 + i
+ 15      FW_ALLOW TCP t5
+ 16      GOTO L4
+ 17  L3:
+ 18      FW_DENY TCP 23
+ 19  L4:
+ 20      t6 = i + 1
+ 21      i = t6
+ 22      GOTO L1
+ 23  L2:

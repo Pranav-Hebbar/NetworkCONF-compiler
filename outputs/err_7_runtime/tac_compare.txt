@@ -1,0 +1,17 @@
+Iteration 1
+  Pass 1 constant folding & propagation : 0 folded, 0 operand(s) propagated, 0 constant branch(es) resolved, 0 algebraic simplification(s), 0 strength reduction(s)
+  Pass 2 copy propagation & CSE         : 0 copy use(s) replaced, 0 common subexpression(s) eliminated
+  Pass 3 dead-code elimination          : 0 unreachable instr(s) removed (0 firewall rule(s)), 0 dead assignment(s), 0 redundant jump(s), 0 unused label(s)
+Fixed point reached. TAC size: 9 -> 9 instructions (0 removed)
+
+UNOPTIMIZED TAC (9 instr)                | OPTIMIZED TAC (9 instr)
+-----------------------------------------+-----------------------------------------
+  1      p = 65000                       |   1      p = 65000
+  2  L1:                                 |   2  L1:
+  3      t1 = p <= 66000                 |   3      t1 = p <= 66000
+  4      IF_FALSE t1 GOTO L2             |   4      IF_FALSE t1 GOTO L2
+  5      FW_ALLOW TCP p                  |   5      FW_ALLOW TCP p
+  6      t2 = p + 500                    |   6      t2 = p + 500
+  7      p = t2                          |   7      p = t2
+  8      GOTO L1                         |   8      GOTO L1
+  9  L2:                                 |   9  L2:

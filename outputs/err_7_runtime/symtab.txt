@@ -1,0 +1,3 @@
+Name          Type    Kind           Scope             Value                 Line
+---------------------------------------------------------------------------------
+p             int     loop variable  for@L2            <runtime>                2

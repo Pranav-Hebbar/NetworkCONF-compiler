@@ -1,0 +1,28 @@
+digraph AST {
+  node [shape=box, fontname="Helvetica"];
+  n0 [label="Program"];
+  n1 [label="VarDecl [int a]"];
+  n0 -> n1;
+  n2 [label="VarDecl [int b]"];
+  n0 -> n2;
+  n3 [label="Assign [a]"];
+  n4 [label="IntLit 10"];
+  n3 -> n4 [label="value"];
+  n0 -> n3;
+  n5 [label="Assign [b]"];
+  n6 [label="BinOp '+'"];
+  n7 [label="Ident a"];
+  n6 -> n7 [label="left"];
+  n8 [label="BinOp '*'"];
+  n9 [label="IntLit 20"];
+  n8 -> n9 [label="left"];
+  n10 [label="IntLit 2"];
+  n8 -> n10 [label="right"];
+  n6 -> n8 [label="right"];
+  n5 -> n6 [label="value"];
+  n0 -> n5;
+  n11 [label="Print"];
+  n12 [label="Ident b"];
+  n11 -> n12 [label="value"];
+  n0 -> n11;
+}

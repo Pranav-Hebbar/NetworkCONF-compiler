@@ -1,0 +1,8 @@
+; NetConfLang -> Network VM    source: valid_7_optimize.net
+    LOAD R1, 7
+    INPUT R1, int
+    ADD R2, R1, R1
+    ADD R3, R2, R2
+    PRINT R3, int
+    PRINT 0, int
+    HALT

@@ -1,0 +1,50 @@
+; NetConfLang -> Network VM    source: valid_8_scopes.net
+    LOAD R1, 1
+L1:
+    LE R2, R1, 2
+    JZ R2, L2
+    LOAD R3, 1
+L3:
+    LE R4, R3, 2
+    JZ R4, L4
+    EQ R5, R1, R3
+    OR R6, R5, down
+    JZ R6, L5
+    MUL R7, R1, 10
+    ADD R8, 1000, R7
+    ADD R9, R8, R3
+    ACL_ADD PERMIT TCP R9
+    JMP L6
+L5:
+    LT R10, R1, R3
+    MOD R11, R3, 2
+    EQ R12, R11, 0
+    AND R13, R10, R12
+    JZ R13, L7
+    ADD R14, 2000, R3
+    ACL_ADD PERMIT UDP R14
+    JMP L8
+L7:
+    ADD R15, 3000, R1
+    ACL_ADD DENY UDP R15
+L8:
+L6:
+    ADD R16, R3, 1
+    MOV R3, R16
+    JMP L3
+L4:
+    ADD R17, R1, 1
+    MOV R1, R17
+    JMP L1
+L2:
+    CFG_IF uplink0
+    LOAD R18, "uplink"
+    SET_DESC R18
+    LOAD R19, 100
+    SET_VLAN R19
+    LOAD R20, 9000
+    SET_MTU R20
+    LOAD R21, up
+    SET_STATUS R21
+    PRINT 100, int
+    HALT

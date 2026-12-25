@@ -1,0 +1,5 @@
+ip access-list extended NETCONF-ACL
+ 10 permit tcp any any eq 80
+ 20 permit udp any any eq 800
+ 30 deny tcp any any eq 8000
+!

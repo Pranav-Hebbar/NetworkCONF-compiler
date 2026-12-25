@@ -1,0 +1,19 @@
+Iteration 1
+  Pass 1 constant folding & propagation : 2 folded, 4 operand(s) propagated, 0 constant branch(es) resolved, 0 algebraic simplification(s), 0 strength reduction(s)
+  Pass 2 copy propagation & CSE         : 0 copy use(s) replaced, 0 common subexpression(s) eliminated
+  Pass 3 dead-code elimination          : 0 unreachable instr(s) removed (0 firewall rule(s)), 6 dead assignment(s), 0 redundant jump(s), 0 unused label(s)
+Iteration 2
+  Pass 1 constant folding & propagation : 0 folded, 0 operand(s) propagated, 0 constant branch(es) resolved, 0 algebraic simplification(s), 0 strength reduction(s)
+  Pass 2 copy propagation & CSE         : 0 copy use(s) replaced, 0 common subexpression(s) eliminated
+  Pass 3 dead-code elimination          : 0 unreachable instr(s) removed (0 firewall rule(s)), 0 dead assignment(s), 0 redundant jump(s), 0 unused label(s)
+Fixed point reached. TAC size: 7 -> 1 instructions (6 removed)
+
+UNOPTIMIZED TAC (7 instr)                | OPTIMIZED TAC (1 instr)
+-----------------------------------------+-----------------------------------------
+  1      a = 0                           |   1      PRINT 50
+  2      b = 0                           | 
+  3      a = 10                          | 
+  4      t1 = 20 * 2                     | 
+  5      t2 = a + t1                     | 
+  6      b = t2                          | 
+  7      PRINT b                         | 

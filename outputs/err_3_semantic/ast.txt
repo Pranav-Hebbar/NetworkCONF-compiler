@@ -1,0 +1,21 @@
+Program
+  VarDecl [int base]   (line 2)
+    init: IntLit 10
+  InterfaceBlock [eth0]   (line 4)
+    PropAssign [vlan]   (line 5)
+      value: IntLit 5000
+    PropAssign [status]   (line 6)
+      value: BoolLit up
+  InterfaceBlock [eth0]   (line 9)
+    PropAssign [vlan]   (line 10)
+      value: BinOp '+'
+        left: Ident base
+        right: Ident missing
+  VarDecl [ip gw]   (line 13)
+    init: IpLit 10.0.0.1
+  VarDecl [int total]   (line 14)
+    init: BinOp '+'
+      left: Ident gw
+      right: IntLit 1
+  Firewall [allow tcp]   (line 15)
+    port: IntLit 70000

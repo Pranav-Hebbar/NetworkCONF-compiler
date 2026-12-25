@@ -1,0 +1,13 @@
+// valid_2_fold: constant arithmetic -> folding and propagation
+int base_vlan = 10;
+int offset = 20 * 2;
+
+interface eth0 {
+    ip_addr = 192.168.1.1;
+    vlan = base_vlan + 20 * 2;     // 10 + 40 = 50
+    mtu = 1400 + offset * 5;       // 1600
+    status = up;
+}
+
+firewall allow tcp port 80 + offset;   // 120
+firewall allow udp port (2 + 3) * 100; // 500

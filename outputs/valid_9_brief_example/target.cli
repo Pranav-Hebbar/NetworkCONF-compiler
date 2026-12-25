@@ -1,0 +1,3 @@
+; NetConfLang -> Network VM    source: valid_9_brief_example.net
+    PRINT 50, int
+    HALT

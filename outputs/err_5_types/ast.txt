@@ -1,0 +1,43 @@
+Program
+  VarDecl [int count]   (line 2)
+    init: IntLit 3
+  VarDecl [ip gw]   (line 3)
+    init: IpLit 10.0.0.1
+  VarDecl [bool flag]   (line 4)
+    init: IntLit 5
+  VarDecl [string name]   (line 5)
+    init: Ident count
+  Assign [gw]   (line 6)
+    value: IntLit 7
+  Assign [undefined_var]   (line 7)
+    value: IntLit 1
+  Input [ghost]   (line 8)
+  Print   (line 9)
+    value: BinOp '+'
+      left: Ident missing
+      right: IntLit 1
+  If   (line 10)
+    cond: Ident gw
+    Then
+      Print   (line 10)
+        value: IntLit 1
+  If   (line 11)
+    cond: BinOp '=='
+      left: Ident name
+      right: IntLit 3
+    Then
+      Print   (line 11)
+        value: IntLit 2
+  InterfaceBlock [eth9]   (line 12)
+    PropAssign [ip_addr]   (line 13)
+      value: IntLit 42
+    PropAssign [status]   (line 14)
+      value: IntLit 1
+    PropAssign [vlan]   (line 15)
+      value: IntLit 10
+    PropAssign [vlan]   (line 16)
+      value: IntLit 20
+    PropAssign [mtu]   (line 17)
+      value: IntLit 99999
+  VarDecl [int count]   (line 19)
+    init: IntLit 4

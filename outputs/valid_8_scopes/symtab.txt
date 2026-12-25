@@ -1,0 +1,11 @@
+Name          Type    Kind           Scope             Value                 Line
+---------------------------------------------------------------------------------
+i             int     variable       global            100                      2
+label         string  variable       global            "uplink"                 3
+secure        bool    variable       global            up                       4
+i             int     loop variable  for@L6            <runtime>                6
+j             int     loop variable  for@L7            <runtime>                7
+description   string  property       interface uplink0 "uplink"                17
+vlan          int     property       interface uplink0 <runtime>               17
+mtu           int     property       interface uplink0 9000                    17
+status        bool    property       interface uplink0 up                      17

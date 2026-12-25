@@ -1,0 +1,26 @@
+; NetConfLang -> Network VM    source: valid_6_io.net
+    LOAD R1, 0
+    LOAD R2, 0.0.0.0
+    INPUT R1, int
+    INPUT R2, ip
+    PRINT "configuring router", string
+    PRINT R2, ip
+    ADD R3, R1, R1
+    PRINT R3, int
+    GT R4, R1, 1024
+    PRINT R4, bool
+    CFG_IF eth0
+    SET_IP R2
+    LOAD R5, 10
+    SET_VLAN R5
+    LOAD R6, up
+    SET_STATUS R6
+    JZ R4, L1
+    PRINT "unprivileged port", string
+    ACL_ADD PERMIT TCP R1
+    JMP L2
+L1:
+    PRINT "privileged port - denied", string
+    ACL_ADD DENY TCP R1
+L2:
+    HALT

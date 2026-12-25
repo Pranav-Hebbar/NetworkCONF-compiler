@@ -1,0 +1,12 @@
+[Semantic Error] line 5: invalid VLAN ID 5000: must be between 1 and 4094
+           5 |     vlan = 5000;              // VLAN must be 1-4094
+[Semantic Error] line 9: duplicate interface 'eth0' (first defined at line 4)
+           9 | interface eth0 {              // duplicate interface
+[Semantic Error] line 10: undeclared variable 'missing'
+          10 |     vlan = base + missing;    // 'missing' is undeclared
+[Semantic Error] line 14: operator '+' requires int operands, got ip and int
+          14 | int total = gw + 1;           // ip + int is a type error
+[Semantic Error] line 15: invalid port number 70000: must be between 1 and 65535
+          15 | firewall allow tcp port 70000; // port out of range
+[Semantic Warning] line 14: variable 'total' is declared but never used
+          14 | int total = gw + 1;           // ip + int is a type error

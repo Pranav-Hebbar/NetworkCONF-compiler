@@ -1,0 +1,7 @@
+interface eth1
+ switchport access vlan 100
+ shutdown
+!
+ip access-list extended NETCONF-ACL
+ 10 permit tcp any any eq 443
+!

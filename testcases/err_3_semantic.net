@@ -1,0 +1,15 @@
+// err_3_semantic: out-of-range VLAN, undeclared variable, duplicate interface, type error
+int base = 10;
+
+interface eth0 {
+    vlan = 5000;              // VLAN must be 1-4094
+    status = up;
+}
+
+interface eth0 {              // duplicate interface
+    vlan = base + missing;    // 'missing' is undeclared
+}
+
+ip gw = 10.0.0.1;
+int total = gw + 1;           // ip + int is a type error
+firewall allow tcp port 70000; // port out of range

@@ -1,0 +1,23 @@
+; NetConfLang -> Network VM    source: valid_3_branch.net
+    LOAD R1, 80
+L1:
+    LE R2, R1, 8000
+    JZ R2, L2
+    GT R3, R1, 1024
+    JZ R3, L3
+    ACL_ADD DENY TCP R1
+    JMP L4
+L3:
+    EQ R4, R1, 80
+    JZ R4, L5
+    ACL_ADD PERMIT TCP R1
+    JMP L6
+L5:
+    ACL_ADD PERMIT UDP R1
+L6:
+L4:
+    MUL R5, R1, 10
+    MOV R1, R5
+    JMP L1
+L2:
+    HALT

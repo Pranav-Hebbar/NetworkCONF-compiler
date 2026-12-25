@@ -1,0 +1,34 @@
+Iteration 1
+  Pass 1 constant folding & propagation : 0 folded, 1 operand(s) propagated, 0 constant branch(es) resolved, 0 algebraic simplification(s), 0 strength reduction(s)
+  Pass 2 copy propagation & CSE         : 0 copy use(s) replaced, 0 common subexpression(s) eliminated
+  Pass 3 dead-code elimination          : 0 unreachable instr(s) removed (0 firewall rule(s)), 1 dead assignment(s), 0 redundant jump(s), 0 unused label(s)
+Iteration 2
+  Pass 1 constant folding & propagation : 0 folded, 0 operand(s) propagated, 0 constant branch(es) resolved, 0 algebraic simplification(s), 0 strength reduction(s)
+  Pass 2 copy propagation & CSE         : 0 copy use(s) replaced, 0 common subexpression(s) eliminated
+  Pass 3 dead-code elimination          : 0 unreachable instr(s) removed (0 firewall rule(s)), 0 dead assignment(s), 0 redundant jump(s), 0 unused label(s)
+Fixed point reached. TAC size: 22 -> 21 instructions (1 removed)
+
+UNOPTIMIZED TAC (22 instr)               | OPTIMIZED TAC (21 instr)
+-----------------------------------------+-----------------------------------------
+  1      threshold = 1024                |   1      p = 80
+  2      p = 80                          |   2  L1:
+  3  L1:                                 |   3      t1 = p <= 8000
+  4      t1 = p <= 8000                  |   4      IF_FALSE t1 GOTO L2
+  5      IF_FALSE t1 GOTO L2             |   5      t2 = p > 1024
+  6      t2 = p > threshold              |   6      IF_FALSE t2 GOTO L3
+  7      IF_FALSE t2 GOTO L3             |   7      FW_DENY TCP p
+  8      FW_DENY TCP p                   |   8      GOTO L4
+  9      GOTO L4                         |   9  L3:
+ 10  L3:                                 |  10      t3 = p == 80
+ 11      t3 = p == 80                    |  11      IF_FALSE t3 GOTO L5
+ 12      IF_FALSE t3 GOTO L5             |  12      FW_ALLOW TCP p
+ 13      FW_ALLOW TCP p                  |  13      GOTO L6
+ 14      GOTO L6                         |  14  L5:
+ 15  L5:                                 |  15      FW_ALLOW UDP p
+ 16      FW_ALLOW UDP p                  |  16  L6:
+ 17  L6:                                 |  17  L4:
+ 18  L4:                                 |  18      t4 = p * 10
+ 19      t4 = p * 10                     |  19      p = t4
+ 20      p = t4                          |  20      GOTO L1
+ 21      GOTO L1                         |  21  L2:
+ 22  L2:                                 | 

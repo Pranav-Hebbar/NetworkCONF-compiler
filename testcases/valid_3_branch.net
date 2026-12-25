@@ -1,0 +1,14 @@
+// valid_3_branch: if / else-if / else policy chosen by port-threshold comparisons.
+// The tested value comes from a loop counter, so the conditional jumps
+// (IF_FALSE / GOTO / labels) cannot be folded away and reach the target code.
+int threshold = 1024;
+
+for (int p = 80; p <= 8000; p = p * 10) {
+    if (p > threshold) {
+        firewall deny tcp port p;
+    } else if (p == 80) {
+        firewall allow tcp port p;
+    } else {
+        firewall allow udp port p;
+    }
+}

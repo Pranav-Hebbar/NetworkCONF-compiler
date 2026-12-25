@@ -1,0 +1,17 @@
+  1      t1 = 5 * 5
+  2      unused_a = t1
+  3      debug_level = 3
+  4      vlan_id = 100
+  5      INTERFACE eth1
+  6      SET_VLAN eth1, vlan_id
+  7      SET_STATUS eth1, down
+  8      IF_FALSE 0 GOTO L1
+  9      FW_DENY TCP 22
+ 10      FW_DENY TCP 3389
+ 11  L1:
+ 12      IF_FALSE 1 GOTO L2
+ 13      FW_ALLOW TCP 443
+ 14      GOTO L3
+ 15  L2:
+ 16      FW_DENY TCP 443
+ 17  L3:

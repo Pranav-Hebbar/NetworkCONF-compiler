@@ -1,0 +1,7 @@
+Name          Type    Kind           Scope             Value                 Line
+---------------------------------------------------------------------------------
+unused_a      int     variable       global            25                       2
+debug_level   int     variable       global            3                        3
+vlan_id       int     variable       global            100                      4
+vlan          int     property       interface eth1    100                      7
+status        bool    property       interface eth1    down                     8

@@ -1,0 +1,7 @@
+Name          Type    Kind           Scope             Value                 Line
+---------------------------------------------------------------------------------
+base_vlan     int     variable       global            10                       2
+gateway       ip      variable       global            192.168.1.1              3
+ip_addr       ip      property       interface eth0    192.168.1.1              6
+vlan          int     property       interface eth0    10                       7
+status        bool    property       interface eth0    up                       8

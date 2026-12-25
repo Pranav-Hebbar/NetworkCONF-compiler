@@ -1,0 +1,16 @@
+// valid_4_loop: batch provisioning with a for loop (counter, test, step, back-edge)
+int max_ports = 3;
+
+interface eth0 {
+    ip_addr = 192.168.1.1;
+    vlan = 10 + 20 * 2;
+    status = up;
+}
+
+for (int i = 1; i <= max_ports; i = i + 1) {
+    if (i > 1) {
+        firewall allow tcp port (80 + i);
+    } else {
+        firewall deny tcp port 23;
+    }
+}

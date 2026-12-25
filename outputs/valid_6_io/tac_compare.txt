@@ -1,0 +1,35 @@
+Iteration 1
+  Pass 1 constant folding & propagation : 0 folded, 0 operand(s) propagated, 0 constant branch(es) resolved, 0 algebraic simplification(s), 1 strength reduction(s)
+  Pass 2 copy propagation & CSE         : 1 copy use(s) replaced, 1 common subexpression(s) eliminated
+  Pass 3 dead-code elimination          : 0 unreachable instr(s) removed (0 firewall rule(s)), 1 dead assignment(s), 0 redundant jump(s), 0 unused label(s)
+Iteration 2
+  Pass 1 constant folding & propagation : 0 folded, 0 operand(s) propagated, 0 constant branch(es) resolved, 0 algebraic simplification(s), 0 strength reduction(s)
+  Pass 2 copy propagation & CSE         : 0 copy use(s) replaced, 0 common subexpression(s) eliminated
+  Pass 3 dead-code elimination          : 0 unreachable instr(s) removed (0 firewall rule(s)), 0 dead assignment(s), 0 redundant jump(s), 0 unused label(s)
+Fixed point reached. TAC size: 23 -> 22 instructions (1 removed)
+
+UNOPTIMIZED TAC (23 instr)               | OPTIMIZED TAC (22 instr)
+-----------------------------------------+-----------------------------------------
+  1      wanted = 0                      |   1      wanted = 0
+  2      addr = 0.0.0.0                  |   2      addr = 0.0.0.0
+  3      INPUT wanted                    |   3      INPUT wanted
+  4      INPUT addr                      |   4      INPUT addr
+  5      PRINT "configuring router"      |   5      PRINT "configuring router"
+  6      PRINT addr                      |   6      PRINT addr
+  7      t1 = wanted * 2                 |   7      t1 = wanted + wanted
+  8      PRINT t1                        |   8      PRINT t1
+  9      t2 = wanted > 1024              |   9      t2 = wanted > 1024
+ 10      PRINT t2                        |  10      PRINT t2
+ 11      INTERFACE eth0                  |  11      INTERFACE eth0
+ 12      SET_IP eth0, addr               |  12      SET_IP eth0, addr
+ 13      SET_VLAN eth0, 10               |  13      SET_VLAN eth0, 10
+ 14      SET_STATUS eth0, up             |  14      SET_STATUS eth0, up
+ 15      t3 = wanted > 1024              |  15      IF_FALSE t2 GOTO L1
+ 16      IF_FALSE t3 GOTO L1             |  16      PRINT "unprivileged port"
+ 17      PRINT "unprivileged port"       |  17      FW_ALLOW TCP wanted
+ 18      FW_ALLOW TCP wanted             |  18      GOTO L2
+ 19      GOTO L2                         |  19  L1:
+ 20  L1:                                 |  20      PRINT "privileged port - denied"
+ 21      PRINT "privileged port - denied" |  21      FW_DENY TCP wanted
+ 22      FW_DENY TCP wanted              |  22  L2:
+ 23  L2:                                 | 

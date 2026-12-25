@@ -1,0 +1,8 @@
+Name          Type    Kind           Scope             Value                 Line
+---------------------------------------------------------------------------------
+base          int     variable       global            10                       2
+vlan          int     property       interface eth0    5000                     5
+status        bool    property       interface eth0    up                       6
+vlan          int     property       interface eth0    <runtime>               10
+gw            ip      variable       global            10.0.0.1                13
+total         int     variable       global            <runtime>               14

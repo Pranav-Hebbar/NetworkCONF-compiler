@@ -1,0 +1,11 @@
+; NetConfLang -> Network VM    source: err_7_runtime.net
+    LOAD R1, 65000
+L1:
+    LE R2, R1, 66000
+    JZ R2, L2
+    ACL_ADD PERMIT TCP R1
+    ADD R3, R1, 500
+    MOV R1, R3
+    JMP L1
+L2:
+    HALT

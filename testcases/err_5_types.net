@@ -1,0 +1,19 @@
+// err_5_types: type errors, undeclared names, bad status/ip properties
+int count = 3;
+ip gw = 10.0.0.1;
+bool flag = 5;
+string name = count;
+gw = 7;
+undefined_var = 1;
+input(ghost);
+print(missing + 1);
+if (gw) { print(1); }
+if (name == 3) { print(2); }
+interface eth9 {
+    ip_addr = 42;
+    status = 1;
+    vlan = 10;
+    vlan = 20;
+    mtu = 99999;
+}
+int count = 4;

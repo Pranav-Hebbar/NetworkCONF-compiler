@@ -1,0 +1,8 @@
+; NetConfLang -> Network VM    source: valid_5_dce.net
+    CFG_IF eth1
+    LOAD R1, 100
+    SET_VLAN R1
+    LOAD R2, down
+    SET_STATUS R2
+    ACL_ADD PERMIT TCP 443
+    HALT

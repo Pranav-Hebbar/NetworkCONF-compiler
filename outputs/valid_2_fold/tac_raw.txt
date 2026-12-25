@@ -1,0 +1,17 @@
+  1      base_vlan = 10
+  2      t1 = 20 * 2
+  3      offset = t1
+  4      INTERFACE eth0
+  5      SET_IP eth0, 192.168.1.1
+  6      t2 = 20 * 2
+  7      t3 = base_vlan + t2
+  8      SET_VLAN eth0, t3
+  9      t4 = offset * 5
+ 10      t5 = 1400 + t4
+ 11      SET_MTU eth0, t5
+ 12      SET_STATUS eth0, up
+ 13      t6 = 80 + offset
+ 14      FW_ALLOW TCP t6
+ 15      t7 = 2 + 3
+ 16      t8 = t7 * 100
+ 17      FW_ALLOW UDP t8

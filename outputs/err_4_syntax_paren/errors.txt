@@ -1,0 +1,6 @@
+[Syntax Error] line 3, col 11: expected ')' after if-condition, found '{'
+           3 | if (x > 3 {
+[Syntax Error] line 6, col 10: expected 'allow' or 'deny' after 'firewall', found 'permit'
+           6 | firewall permit tcp port 80;
+[Syntax Error] line 7, col 23: expected ';' after for-condition, found 'i'
+           7 | for (int i = 0; i < 3 i = i + 1) { print(i); }

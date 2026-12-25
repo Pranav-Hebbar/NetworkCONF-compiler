@@ -1,0 +1,19 @@
+PASS  valid_1_basic          exit=0  scalars + interface -> valid VM code & config
+PASS  valid_2_fold           exit=0  10 + 20*2 folded to 50; all arithmetic gone
+PASS  valid_3_branch         exit=0  IF_FALSE/GOTO/labels in TAC and target; correct policy executed
+PASS  valid_4_loop           exit=0  counter init, test, increment, back-edge; rules 23/82/83
+PASS  valid_5_dce            exit=0  unused vars + constant-false branches removed (17 -> 4)
+PASS  valid_9_brief_example  exit=0  brief's example (int a; int b; a = 10; b = a + 20 * 2; print(b);) prints 50; 7 -> 1 TAC
+PASS  err_1_lexical          exit=1  halts at phase 1; bad octet, bad literal, illegal chars
+PASS  err_2_syntax           exit=1  halts at phase 2; missing ';' and '}' with line numbers
+PASS  err_3_semantic         exit=1  halts at phase 3; range, duplicate, undeclared, type errors
+PASS  valid_6_io             exit=0  print() and input(): run-time values drive the policy
+PASS  valid_7_optimize       exit=0  algebraic simplification, strength reduction, copy-prop, CSE (15 -> 6)
+PASS  valid_8_scopes         exit=0  else-if, nested loops, shadowing, &&/||/!, string & bool types
+PASS  err_4_syntax_paren     exit=1  syntax: missing ')', bad firewall action, missing ';' in for
+PASS  err_5_types            exit=1  semantic: 11 kinds of type/declaration/property errors
+PASS  err_6_lexical_string   exit=1  lexical: unterminated string, bad number, bad IP, stray symbol
+PASS  err_7_runtime          exit=1  compiles, then VM catches a port that leaves 1-65535 at run time
+
+16/16 end-to-end cases passed (9 valid + 7 invalid; the assessment requires at least 5 + 3)
+PASS  unit + integration + differential tests: Ran 33 tests in 0.659s (OK)

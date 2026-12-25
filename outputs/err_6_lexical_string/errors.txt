@@ -1,0 +1,10 @@
+[Lexical Error] line 2, col 12: unterminated string literal
+           2 | string s = "never closed;
+[Lexical Error] line 3, col 9: malformed numeric literal '12ab'
+           3 | int a = 12ab;
+[Lexical Error] line 4, col 8: invalid IPv4 octet '300' in '300.1.1.1' (each octet must be 0-255)
+           4 | ip p = 300.1.1.1;
+[Lexical Error] line 5, col 11: illegal character '#'
+           5 | int b = 3 # 4;
+[Lexical Error] line 6, col 8: malformed IPv4 address '1.2.3.4.5' (expected 4 octets, found 5)
+           6 | ip q = 1.2.3.4.5;

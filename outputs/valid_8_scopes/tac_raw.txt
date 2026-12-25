@@ -1,0 +1,48 @@
+  1      i = 100
+  2      label = "uplink"
+  3      secure = up
+  4      i_2 = 1
+  5  L1:
+  6      t1 = i_2 <= 2
+  7      IF_FALSE t1 GOTO L2
+  8      j = 1
+  9  L3:
+ 10      t2 = j <= 2
+ 11      IF_FALSE t2 GOTO L4
+ 12      t3 = i_2 == j
+ 13      t4 = !secure
+ 14      t5 = t3 || t4
+ 15      IF_FALSE t5 GOTO L5
+ 16      t6 = i_2 * 10
+ 17      t7 = 1000 + t6
+ 18      t8 = t7 + j
+ 19      FW_ALLOW TCP t8
+ 20      GOTO L6
+ 21  L5:
+ 22      t9 = i_2 < j
+ 23      t10 = j % 2
+ 24      t11 = t10 == 0
+ 25      t12 = t9 && t11
+ 26      IF_FALSE t12 GOTO L7
+ 27      t13 = 2000 + j
+ 28      FW_ALLOW UDP t13
+ 29      GOTO L8
+ 30  L7:
+ 31      t14 = 3000 + i_2
+ 32      FW_DENY UDP t14
+ 33  L8:
+ 34  L6:
+ 35      t15 = j + 1
+ 36      j = t15
+ 37      GOTO L3
+ 38  L4:
+ 39      t16 = i_2 + 1
+ 40      i_2 = t16
+ 41      GOTO L1
+ 42  L2:
+ 43      INTERFACE uplink0
+ 44      SET_DESC uplink0, label
+ 45      SET_VLAN uplink0, i
+ 46      SET_MTU uplink0, 9000
+ 47      SET_STATUS uplink0, secure
+ 48      PRINT i

@@ -1,0 +1,7 @@
+// valid_9_brief_example: the example program from section 8 of the assignment brief
+// (declarations without initialiser, assignment, arithmetic, print)
+int a;
+int b;
+a = 10;
+b = a + 20 * 2;
+print(b);

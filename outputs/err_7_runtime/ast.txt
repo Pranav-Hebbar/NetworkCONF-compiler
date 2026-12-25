@@ -1,0 +1,14 @@
+Program
+  For   (line 2)
+    init: VarDecl [int p]   (line 2)
+      init: IntLit 65000
+    cond: BinOp '<='
+      left: Ident p
+      right: IntLit 66000
+    step: Assign [p]   (line 2)
+      value: BinOp '+'
+        left: Ident p
+        right: IntLit 500
+    Body
+      Firewall [allow tcp]   (line 3)
+        port: Ident p

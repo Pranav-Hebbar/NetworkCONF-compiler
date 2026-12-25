@@ -1,0 +1,26 @@
+digraph AST {
+  node [shape=box, fontname="Helvetica"];
+  n0 [label="Program"];
+  n1 [label="VarDecl [int base_vlan]"];
+  n2 [label="IntLit 10"];
+  n1 -> n2 [label="init"];
+  n0 -> n1;
+  n3 [label="VarDecl [ip gateway]"];
+  n4 [label="IpLit 192.168.1.1"];
+  n3 -> n4 [label="init"];
+  n0 -> n3;
+  n5 [label="InterfaceBlock [eth0]"];
+  n6 [label="PropAssign [ip_addr]"];
+  n7 [label="Ident gateway"];
+  n6 -> n7 [label="value"];
+  n5 -> n6;
+  n8 [label="PropAssign [vlan]"];
+  n9 [label="Ident base_vlan"];
+  n8 -> n9 [label="value"];
+  n5 -> n8;
+  n10 [label="PropAssign [status]"];
+  n11 [label="BoolLit up"];
+  n10 -> n11 [label="value"];
+  n5 -> n10;
+  n0 -> n5;
+}

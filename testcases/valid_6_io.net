@@ -1,0 +1,20 @@
+// valid_6_io: print() output and input() at run time
+// run with:  --input 80 --input 10.1.1.1
+int wanted = 0;
+ip addr = 0.0.0.0;
+input(wanted);
+input(addr);
+
+print("configuring router");
+print(addr);
+print(wanted * 2);
+print(wanted > 1024);
+
+interface eth0 { ip_addr = addr; vlan = 10; status = up; }
+if (wanted > 1024) {
+    print("unprivileged port");
+    firewall allow tcp port wanted;
+} else {
+    print("privileged port - denied");
+    firewall deny tcp port wanted;
+}

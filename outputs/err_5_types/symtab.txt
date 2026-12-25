@@ -1,0 +1,10 @@
+Name          Type    Kind           Scope             Value                 Line
+---------------------------------------------------------------------------------
+count         int     variable       global            3                        2
+gw            ip      variable       global            10.0.0.1 (mutable)       3
+flag          bool    variable       global            <runtime>                4
+name          string  variable       global            <runtime>                5
+ip_addr       ip      property       interface eth9    <runtime>               13
+status        bool    property       interface eth9    <runtime>               14
+vlan          int     property       interface eth9    10                      15
+mtu           int     property       interface eth9    99999                   17

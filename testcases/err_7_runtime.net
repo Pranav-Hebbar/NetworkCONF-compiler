@@ -1,0 +1,4 @@
+// err_7_runtime: compiles, but a value computed in a loop leaves the legal port range at run time
+for (int p = 65000; p <= 66000; p = p + 500) {
+    firewall allow tcp port p;
+}

@@ -1,0 +1,8 @@
+[Lexical Error] line 3, col 14: invalid IPv4 octet '999' in '192.168.1.999' (each octet must be 0-255)
+           3 | ip gateway = 192.168.1.999;
+[Lexical Error] line 4, col 13: malformed IPv4 address '10.0.0' (expected 4 octets, found 3)
+           4 | ip backup = 10.0.0;
+[Lexical Error] line 5, col 14: illegal character '@'
+           5 | int cost = 5 @ 3;
+[Lexical Error] line 6, col 20: illegal character '$'
+           6 | string note = "ok" $ ;

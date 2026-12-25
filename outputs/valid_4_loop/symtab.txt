@@ -1,0 +1,7 @@
+Name          Type    Kind           Scope             Value                 Line
+---------------------------------------------------------------------------------
+max_ports     int     variable       global            3                        2
+ip_addr       ip      property       interface eth0    192.168.1.1              5
+vlan          int     property       interface eth0    50                       6
+status        bool    property       interface eth0    up                       7
+i             int     loop variable  for@L10           <runtime>               10

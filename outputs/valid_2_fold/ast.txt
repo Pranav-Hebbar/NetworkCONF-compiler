@@ -1,0 +1,34 @@
+Program
+  VarDecl [int base_vlan]   (line 2)
+    init: IntLit 10
+  VarDecl [int offset]   (line 3)
+    init: BinOp '*'
+      left: IntLit 20
+      right: IntLit 2
+  InterfaceBlock [eth0]   (line 5)
+    PropAssign [ip_addr]   (line 6)
+      value: IpLit 192.168.1.1
+    PropAssign [vlan]   (line 7)
+      value: BinOp '+'
+        left: Ident base_vlan
+        right: BinOp '*'
+          left: IntLit 20
+          right: IntLit 2
+    PropAssign [mtu]   (line 8)
+      value: BinOp '+'
+        left: IntLit 1400
+        right: BinOp '*'
+          left: Ident offset
+          right: IntLit 5
+    PropAssign [status]   (line 9)
+      value: BoolLit up
+  Firewall [allow tcp]   (line 12)
+    port: BinOp '+'
+      left: IntLit 80
+      right: Ident offset
+  Firewall [allow udp]   (line 13)
+    port: BinOp '*'
+      left: BinOp '+'
+        left: IntLit 2
+        right: IntLit 3
+      right: IntLit 100

@@ -1,0 +1,4 @@
+  1      INTERFACE eth0
+  2      SET_IP eth0, 192.168.1.1
+  3      SET_VLAN eth0, 10
+  4      SET_STATUS eth0, up

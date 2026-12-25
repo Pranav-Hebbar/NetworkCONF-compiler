@@ -1,0 +1,4 @@
+[Syntax Error] line 2, col 19: expected ';' after variable declaration, found 'ip'
+           2 | int base_vlan = 10
+[Syntax Error] line 8, col 17: expected '}' to close interface block 'eth0' opened at line 5, found 'firewall'
+           8 |     status = up;

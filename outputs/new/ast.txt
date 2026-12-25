@@ -1,0 +1,16 @@
+Program
+  VarDecl [int base_vlan]   (line 1)
+    init: IntLit 1
+  VarDecl [ip home]   (line 2)
+    init: IpLit 192.168.1.1
+  InterfaceBlock [eth1]   (line 3)
+    PropAssign [ip_addr]   (line 4)
+      value: Ident home
+    PropAssign [vlan]   (line 5)
+      value: BinOp '+'
+        left: BinOp '*'
+          left: Ident base_vlan
+          right: IntLit 10
+        right: IntLit 50
+    PropAssign [status]   (line 6)
+      value: BoolLit up

@@ -1,0 +1,37 @@
+Program
+  VarDecl [int max_ports]   (line 2)
+    init: IntLit 3
+  InterfaceBlock [eth0]   (line 4)
+    PropAssign [ip_addr]   (line 5)
+      value: IpLit 192.168.1.1
+    PropAssign [vlan]   (line 6)
+      value: BinOp '+'
+        left: IntLit 10
+        right: BinOp '*'
+          left: IntLit 20
+          right: IntLit 2
+    PropAssign [status]   (line 7)
+      value: BoolLit up
+  For   (line 10)
+    init: VarDecl [int i]   (line 10)
+      init: IntLit 1
+    cond: BinOp '<='
+      left: Ident i
+      right: Ident max_ports
+    step: Assign [i]   (line 10)
+      value: BinOp '+'
+        left: Ident i
+        right: IntLit 1
+    Body
+      If   (line 11)
+        cond: BinOp '>'
+          left: Ident i
+          right: IntLit 1
+        Then
+          Firewall [allow tcp]   (line 12)
+            port: BinOp '+'
+              left: IntLit 80
+              right: Ident i
+        Else
+          Firewall [deny tcp]   (line 14)
+            port: IntLit 23

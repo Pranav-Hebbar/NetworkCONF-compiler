@@ -1,0 +1,77 @@
+Program
+  VarDecl [int i]   (line 2)
+    init: IntLit 100
+  VarDecl [string label]   (line 3)
+    init: StrLit "uplink"
+  VarDecl [bool secure]   (line 4)
+    init: BoolLit up
+  For   (line 6)
+    init: VarDecl [int i]   (line 6)
+      init: IntLit 1
+    cond: BinOp '<='
+      left: Ident i
+      right: IntLit 2
+    step: Assign [i]   (line 6)
+      value: BinOp '+'
+        left: Ident i
+        right: IntLit 1
+    Body
+      For   (line 7)
+        init: VarDecl [int j]   (line 7)
+          init: IntLit 1
+        cond: BinOp '<='
+          left: Ident j
+          right: IntLit 2
+        step: Assign [j]   (line 7)
+          value: BinOp '+'
+            left: Ident j
+            right: IntLit 1
+        Body
+          If   (line 8)
+            cond: BinOp '||'
+              left: BinOp '=='
+                left: Ident i
+                right: Ident j
+              right: UnaryOp '!'
+                operand: Ident secure
+            Then
+              Firewall [allow tcp]   (line 9)
+                port: BinOp '+'
+                  left: BinOp '+'
+                    left: IntLit 1000
+                    right: BinOp '*'
+                      left: Ident i
+                      right: IntLit 10
+                  right: Ident j
+            Else
+              If   (line 10)
+                cond: BinOp '&&'
+                  left: BinOp '<'
+                    left: Ident i
+                    right: Ident j
+                  right: BinOp '=='
+                    left: BinOp '%'
+                      left: Ident j
+                      right: IntLit 2
+                    right: IntLit 0
+                Then
+                  Firewall [allow udp]   (line 11)
+                    port: BinOp '+'
+                      left: IntLit 2000
+                      right: Ident j
+                Else
+                  Firewall [deny udp]   (line 13)
+                    port: BinOp '+'
+                      left: IntLit 3000
+                      right: Ident i
+  InterfaceBlock [uplink0]   (line 17)
+    PropAssign [description]   (line 17)
+      value: Ident label
+    PropAssign [vlan]   (line 17)
+      value: Ident i
+    PropAssign [mtu]   (line 17)
+      value: IntLit 9000
+    PropAssign [status]   (line 17)
+      value: Ident secure
+  Print   (line 18)
+    value: Ident i

@@ -1,0 +1,22 @@
+  1      threshold = 1024
+  2      p = 80
+  3  L1:
+  4      t1 = p <= 8000
+  5      IF_FALSE t1 GOTO L2
+  6      t2 = p > threshold
+  7      IF_FALSE t2 GOTO L3
+  8      FW_DENY TCP p
+  9      GOTO L4
+ 10  L3:
+ 11      t3 = p == 80
+ 12      IF_FALSE t3 GOTO L5
+ 13      FW_ALLOW TCP p
+ 14      GOTO L6
+ 15  L5:
+ 16      FW_ALLOW UDP p
+ 17  L6:
+ 18  L4:
+ 19      t4 = p * 10
+ 20      p = t4
+ 21      GOTO L1
+ 22  L2:

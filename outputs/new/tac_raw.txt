@@ -1,0 +1,8 @@
+  1      base_vlan = 1
+  2      home = 192.168.1.1
+  3      INTERFACE eth1
+  4      SET_IP eth1, home
+  5      t1 = base_vlan * 10
+  6      t2 = t1 + 50
+  7      SET_VLAN eth1, t2
+  8      SET_STATUS eth1, up

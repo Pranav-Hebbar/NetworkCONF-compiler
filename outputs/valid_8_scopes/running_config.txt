@@ -1,0 +1,12 @@
+interface uplink0
+ description uplink
+ switchport access vlan 100
+ mtu 9000
+ no shutdown
+!
+ip access-list extended NETCONF-ACL
+ 10 permit tcp any any eq 1011
+ 20 permit udp any any eq 2002
+ 30 deny udp any any eq 3002
+ 40 permit tcp any any eq 1022
+!

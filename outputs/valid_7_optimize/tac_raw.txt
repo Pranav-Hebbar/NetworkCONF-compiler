@@ -1,0 +1,15 @@
+  1      n = 7
+  2      INPUT n
+  3      t1 = n * 2
+  4      doubled = t1
+  5      t2 = n * 2
+  6      again = t2
+  7      t3 = doubled + 0
+  8      t4 = t3 * 1
+  9      same = t4
+ 10      t5 = n - n
+ 11      zero = t5
+ 12      t6 = again + same
+ 13      total = t6
+ 14      PRINT total
+ 15      PRINT zero

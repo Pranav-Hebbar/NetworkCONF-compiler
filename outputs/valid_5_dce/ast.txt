@@ -1,0 +1,29 @@
+Program
+  VarDecl [int unused_a]   (line 2)
+    init: BinOp '*'
+      left: IntLit 5
+      right: IntLit 5
+  VarDecl [int debug_level]   (line 3)
+    init: IntLit 3
+  VarDecl [int vlan_id]   (line 4)
+    init: IntLit 100
+  InterfaceBlock [eth1]   (line 6)
+    PropAssign [vlan]   (line 7)
+      value: Ident vlan_id
+    PropAssign [status]   (line 8)
+      value: BoolLit down
+  If   (line 11)
+    cond: IntLit 0
+    Then
+      Firewall [deny tcp]   (line 12)
+        port: IntLit 22
+      Firewall [deny tcp]   (line 13)
+        port: IntLit 3389
+  If   (line 16)
+    cond: IntLit 1
+    Then
+      Firewall [allow tcp]   (line 17)
+        port: IntLit 443
+    Else
+      Firewall [deny tcp]   (line 19)
+        port: IntLit 443

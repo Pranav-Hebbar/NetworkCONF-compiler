@@ -1,0 +1,44 @@
+  1      i_2 = 1
+  2  L1:
+  3      t1 = i_2 <= 2
+  4      IF_FALSE t1 GOTO L2
+  5      j = 1
+  6  L3:
+  7      t2 = j <= 2
+  8      IF_FALSE t2 GOTO L4
+  9      t3 = i_2 == j
+ 10      t5 = t3 || down
+ 11      IF_FALSE t5 GOTO L5
+ 12      t6 = i_2 * 10
+ 13      t7 = 1000 + t6
+ 14      t8 = t7 + j
+ 15      FW_ALLOW TCP t8
+ 16      GOTO L6
+ 17  L5:
+ 18      t9 = i_2 < j
+ 19      t10 = j % 2
+ 20      t11 = t10 == 0
+ 21      t12 = t9 && t11
+ 22      IF_FALSE t12 GOTO L7
+ 23      t13 = 2000 + j
+ 24      FW_ALLOW UDP t13
+ 25      GOTO L8
+ 26  L7:
+ 27      t14 = 3000 + i_2
+ 28      FW_DENY UDP t14
+ 29  L8:
+ 30  L6:
+ 31      t15 = j + 1
+ 32      j = t15
+ 33      GOTO L3
+ 34  L4:
+ 35      t16 = i_2 + 1
+ 36      i_2 = t16
+ 37      GOTO L1
+ 38  L2:
+ 39      INTERFACE uplink0
+ 40      SET_DESC uplink0, "uplink"
+ 41      SET_VLAN uplink0, 100
+ 42      SET_MTU uplink0, 9000
+ 43      SET_STATUS uplink0, up
+ 44      PRINT 100

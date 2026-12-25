@@ -1,0 +1,7 @@
+// err_4_syntax_paren: missing ')' and a malformed firewall rule
+int x = 5;
+if (x > 3 {
+    print(x);
+}
+firewall permit tcp port 80;
+for (int i = 0; i < 3 i = i + 1) { print(i); }

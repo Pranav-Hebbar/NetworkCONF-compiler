@@ -1,0 +1,32 @@
+Program
+  VarDecl [int threshold]   (line 4)
+    init: IntLit 1024
+  For   (line 6)
+    init: VarDecl [int p]   (line 6)
+      init: IntLit 80
+    cond: BinOp '<='
+      left: Ident p
+      right: IntLit 8000
+    step: Assign [p]   (line 6)
+      value: BinOp '*'
+        left: Ident p
+        right: IntLit 10
+    Body
+      If   (line 7)
+        cond: BinOp '>'
+          left: Ident p
+          right: Ident threshold
+        Then
+          Firewall [deny tcp]   (line 8)
+            port: Ident p
+        Else
+          If   (line 9)
+            cond: BinOp '=='
+              left: Ident p
+              right: IntLit 80
+            Then
+              Firewall [allow tcp]   (line 10)
+                port: Ident p
+            Else
+              Firewall [allow udp]   (line 12)
+                port: Ident p

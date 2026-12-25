@@ -1,0 +1,13 @@
+Program
+  VarDecl [int a]   (line 3)
+  VarDecl [int b]   (line 4)
+  Assign [a]   (line 5)
+    value: IntLit 10
+  Assign [b]   (line 6)
+    value: BinOp '+'
+      left: Ident a
+      right: BinOp '*'
+        left: IntLit 20
+        right: IntLit 2
+  Print   (line 7)
+    value: Ident b

@@ -1,0 +1,18 @@
+// valid_8_scopes: else-if chain, shadowing in loops, logical operators, bool/string types
+int i = 100;                              // global i
+string label = "uplink";
+bool secure = up;
+
+for (int i = 1; i <= 2; i = i + 1) {      // loop-scoped i shadows the global
+    for (int j = 1; j <= 2; j = j + 1) {
+        if (i == j || !secure) {
+            firewall allow tcp port 1000 + i * 10 + j;
+        } else if (i < j && j % 2 == 0) {
+            firewall allow udp port 2000 + j;
+        } else {
+            firewall deny udp port 3000 + i;
+        }
+    }
+}
+interface uplink0 { description = label; vlan = i; mtu = 9000; status = secure; }
+print(i);

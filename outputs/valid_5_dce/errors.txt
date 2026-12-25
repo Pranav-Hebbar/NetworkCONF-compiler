@@ -1,0 +1,8 @@
+[Semantic Warning] line 11: condition is always false; the then branch is unreachable
+          11 | if (0) {
+[Semantic Warning] line 16: condition is always true; the else branch is unreachable
+          16 | if (1) {
+[Semantic Warning] line 2: variable 'unused_a' is declared but never used
+           2 | int unused_a = 5 * 5;
+[Semantic Warning] line 3: variable 'debug_level' is declared but never used
+           3 | int debug_level = 3;

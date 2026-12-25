@@ -1,0 +1,20 @@
+// valid_5_dce: unused variables and unreachable (constant-false) firewall rules
+int unused_a = 5 * 5;
+int debug_level = 3;
+int vlan_id = 100;
+
+interface eth1 {
+    vlan = vlan_id;
+    status = down;
+}
+
+if (0) {
+    firewall deny tcp port 22;     // unreachable
+    firewall deny tcp port 3389;   // unreachable
+}
+
+if (1) {
+    firewall allow tcp port 443;
+} else {
+    firewall deny tcp port 443;    // unreachable
+}

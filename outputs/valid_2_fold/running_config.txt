@@ -1,0 +1,10 @@
+interface eth0
+ ip address 192.168.1.1
+ switchport access vlan 50
+ mtu 1600
+ no shutdown
+!
+ip access-list extended NETCONF-ACL
+ 10 permit tcp any any eq 120
+ 20 permit udp any any eq 500
+!

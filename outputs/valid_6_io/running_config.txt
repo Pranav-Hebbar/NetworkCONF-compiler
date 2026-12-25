@@ -1,0 +1,8 @@
+interface eth0
+ ip address 0.0.0.1
+ switchport access vlan 10
+ no shutdown
+!
+ip access-list extended NETCONF-ACL
+ 10 permit tcp any any eq 1025
+!
