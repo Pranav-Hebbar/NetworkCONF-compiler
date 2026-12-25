@@ -156,7 +156,7 @@ def main():
         md_rows.append(f"| {case} | {cat} | {md(inp)} | {md(desc)} | {md(actual_summary(case, out, r.returncode))} | {status} |")
     nvalid = sum(c.startswith("valid_") for c in CASES)
     rows.append(f"\n{len(CASES) - failed}/{len(CASES)} end-to-end cases passed "
-                f"({nvalid} valid + {len(CASES) - nvalid} invalid; the assessment requires at least 5 + 3)")
+                f"({nvalid} valid + {len(CASES) - nvalid} invalid)")
     u = subprocess.run([sys.executable, "-m", "unittest", "discover", "-s", os.path.join(ROOT, "tests")],
                        capture_output=True, text=True, stdin=subprocess.DEVNULL)
     last = [l for l in u.stderr.splitlines() if l.strip()]
