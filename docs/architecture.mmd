@@ -1,0 +1,32 @@
+flowchart TD
+    SRC(["config.net  source program"])
+    P1["<b>Phase 1 - Lexical analysis</b><br/>lexer.py<br/>regex scanner, IPv4 octet check"]
+    P2["<b>Phase 2 - Syntax analysis</b><br/>parser.py, ast_nodes.py<br/>LL(1) CFG, recursive descent, panic-mode recovery"]
+    P3["<b>Phase 3 - Semantic analysis</b><br/>semantic.py<br/>scoped symbol table, type + range checks"]
+    P4["<b>Phase 4 - Intermediate code</b><br/>tac_gen.py<br/>three-address code"]
+    P5["<b>Phase 5 - Optimization</b><br/>optimizer.py<br/>3 passes run to a fixed point"]
+    P6["<b>Phase 6 - Target code</b><br/>codegen.py<br/>Network VM assembly"]
+    VM["<b>Network VM</b>  vm.py<br/>executes target.cli"]
+    OUT(["running-config + print output"])
+    ERR{{"Diagnostics<br/>line-numbered errors<br/>compilation halts"}}
+
+    SRC --> P1
+    P1 -->|"token stream  tokens.txt"| P2
+    P2 -->|"AST  ast.txt, ast.dot"| P3
+    P3 -->|"annotated AST + symbol table  symtab.txt"| P4
+    P4 -->|"raw TAC  tac_raw.txt"| P5
+    P5 -->|"optimized TAC  tac_opt.txt"| P6
+    P6 -->|"target.cli"| VM
+    VM --> OUT
+
+    P1 -.->|lexical errors| ERR
+    P2 -.->|syntax errors| ERR
+    P3 -.->|semantic errors| ERR
+    VM -.->|run-time errors| ERR
+
+    classDef front fill:#e8f0fe,stroke:#4a6fa5
+    classDef mid fill:#e9f7ef,stroke:#4a8f64
+    classDef back fill:#fdf1e3,stroke:#b5762f
+    class P1,P2,P3 front
+    class P4,P5 mid
+    class P6,VM back

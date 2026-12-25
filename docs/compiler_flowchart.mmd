@@ -1,0 +1,20 @@
+flowchart TD
+    A(["Start: main.py file.net"]) --> B["Read source file"]
+    B --> C["Phase 1: tokenize"]
+    C --> D{"lexical errors?"}
+    D -- yes --> X1["Report all lexical errors with line + column<br/>HALT, exit 1"]
+    D -- no --> E["Phase 2: parse, build AST<br/>panic-mode recovery on errors"]
+    E --> F{"syntax errors?"}
+    F -- yes --> X2["Report all syntax errors, expected vs found<br/>HALT, exit 1"]
+    F -- no --> G["Phase 3: semantic analysis<br/>build symbol table, type + range checks"]
+    G --> H{"semantic errors?"}
+    H -- yes --> X3["Report all semantic errors + warnings<br/>HALT, exit 1"]
+    H -- no --> I["Phase 4: generate raw TAC"]
+    I --> J["Phase 5: optimize<br/>fold, simplify, CSE, copy-prop, DCE<br/>repeat until fixed point"]
+    J --> K["Phase 6: generate target.cli"]
+    K --> L["Run on Network VM<br/>(input values via --input / prompt)"]
+    L --> M{"run-time error?"}
+    M -- yes --> X4["Report VM error, exit 1"]
+    M -- no --> N(["Print program output + running-config<br/>save artifacts, exit 0"])
+    classDef stop fill:#fdecea,stroke:#b3402f
+    class X1,X2,X3,X4 stop

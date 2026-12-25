@@ -1,0 +1,12 @@
+flowchart TD
+    RAW(["raw TAC"]) --> CFG["Build basic blocks + CFG"]
+    CFG --> P1
+    subgraph LOOP["repeat until the TAC stops changing (fixed point)"]
+        direction TB
+        P1["<b>Pass 1</b> constant folding and propagation<br/>forward data-flow over the CFG<br/>+ algebraic simplification<br/>+ strength reduction x*2 to x+x<br/>constant IF_FALSE becomes GOTO or vanishes"]
+        P2["<b>Pass 2</b> copy propagation and CSE<br/>local to each basic block"]
+        P3["<b>Pass 3</b> dead-code elimination<br/>unreachable blocks, redundant GOTOs,<br/>unused labels, dead assignments (mark and sweep)"]
+        P1 --> P2 --> P3
+    end
+    P3 -- "changed" --> P1
+    P3 -- "unchanged" --> OPT(["optimized TAC"])
