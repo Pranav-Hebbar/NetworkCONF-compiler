@@ -14,7 +14,7 @@ NetConfLang source ─► tokens ─► AST ─► checked AST + symbol table �
 ## Quick start
 
 ```bash
-git clone https://github.com/<Pranav-Hebbar>/NetworkCONF-compiler.git
+git clone https://github.com/Pranav-Hebbar/NetworkCONF-compiler.git
 cd NetworkCONF-compiler
 
 python3 source/main.py testcases/valid_2_fold.net
